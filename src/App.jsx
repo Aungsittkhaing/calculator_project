@@ -1,11 +1,15 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import Button from "./components/Button";
 import Input from "./components/Input";
 import Output from "./components/Output";
 import "./index.css";
-const App = () => {
+import ThemeContextProvider from "./context/ThemeContext";
+const App = ({ data }) => {
   const [input, setInputValue] = useState(0);
   const [output, setOutputValue] = useState(0);
+
+  const contextData = useContext(ThemeContextProvider);
+  console.log(contextData);
 
   function eventHandler(value) {
     if (value == "C") {
